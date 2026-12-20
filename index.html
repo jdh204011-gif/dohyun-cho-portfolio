@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>DoHyun CHO Portfolio</title>
+<meta name="claude:search" content="영어로 된 스포츠 마케터의 원페이지 포트폴리오 사이트입니다. 축구 하이라이트 영상, 경기 포스터, 블로그 운영 작품을 첫 화면부터 갤러리 벽에 걸린 액자처럼 보여주고, 액자에 마우스를 올리면 주변이 어두워지며 설명이 나타나고 누르면 상세 화면이 열립니다. 소개, 역량, 경력, 연락처 섹션도 스크롤 애니메이션과 함께 담았습니다. 교차점에서 금빛이 번지는 아가일 선 무늬가 있는 어두운 전시실 벽에 조명이 비추는 분위기로, 검정·크림·흰색 액자를 건 갤러리 스타일로, 이력서와 역량, 경력도 액자 안에 담았고 연락처는 검은 바탕의 영어 섹션입니다.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" integrity="sha384-STKhRt1NV3HXjdmg+AShIj4xPalD60MD7yH6ukZ6j92lz4b5f/7O/FB+LFVBipAU" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 상단 내비게이션 ============ -->
+<header class="nav" id="top">
+  <div class="nav-in">
+    <nav class="links scroll" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<div class="vignette" aria-hidden="true"></div>
+<main>
+
+<!-- ============ 1. 첫 화면 : 갤러리 입구 ============
+     바로 아래 프로젝트 액자들이 이어져서 첫 화면부터 갤러리 벽이 보입니다. -->
+<section class="hero band" id="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="role">Sports Marketer · Content Creator</p>
+      <h1>DoHyun CHO</h1>
+      <p class="lead">From football highlight videos and matchday posters to match-analysis blogging, I turn moments on the pitch into content.</p>
+    </div>
+    <p class="hero-note">
+      <b>Collaborations &amp; hiring</b>
+      <a href="mailto:jdh2401@naver.com">jdh2401@naver.com</a><br>
+      Instagram <a href="https://www.instagram.com/jodo._.h/" target="_blank" rel="noopener noreferrer">@jodo._.h</a>
+    </p>
+    <p class="hint"><b>Projects</b><span>Hover over a frame to read about it. Click to open it.</span></p>
+  </div>
+</section>
+
+<!-- ============ 3. PROJECTS : 갤러리 벽 ============
+     각 작품(.work)은 액자입니다.
+     - href="#work-이름" 을 누르면 아래 .detail 중 같은 id 화면이 열립니다.
+     - data-parallax 숫자가 클수록 스크롤할 때 더 많이 움직여 앞에 있는 느낌이 납니다.
+     - .frame 에 cream / white 클래스를 붙이면 액자 색이 바뀝니다. -->
+<section class="projects band" id="projects">
+  <div class="wrap">
+
+    <div class="wall">
+
+      <a class="work w1" href="#work-highlight" data-parallax="20">
+        <div class="frame" data-reveal="frame">
+          <div class="mat"><img src="media/highlight-poster.jpg" alt="A scene from the football highlight video" width="1280" height="720"></div>
+        </div>
+        <p class="cap"><b>Football highlight video</b><span>Video · 3:42</span></p>
+        <div class="hover-info" lang="ko">
+          <p class="kind">영상 · Video</p>
+          <h3>축구 하이라이트 영상 제작</h3>
+          <p>경기의 핵심 장면을 골라 짧고 몰입감 있는 하이라이트로 편집했습니다. 득점 자막과 리플레이로 흐름을 살렸습니다.</p>
+          <span class="go">눌러서 영상 보기 →</span>
+        </div>
+      </a>
+
+      <a class="work w2" href="#work-reel1" data-parallax="55">
+        <div class="frame cream" data-reveal="frame">
+          <div class="mat">
+            <svg viewBox="0 0 270 480" role="img" aria-label="Instagram Reels highlight 1">
+              <defs><linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a28"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs>
+              <rect width="270" height="480" fill="url(#rg1)"/>
+              <g stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"><circle cx="135" cy="300" r="60"/><line x1="0" y1="300" x2="270" y2="300"/><rect x="60" y="420" width="150" height="70"/></g>
+              <circle cx="135" cy="200" r="34" fill="#000" opacity=".4"/><path d="M125 184 l26 16 -26 16z" fill="#fff"/>
+              <text x="24" y="60" fill="#fff" font-size="34" font-weight="800" font-family="Inter Tight, sans-serif">REELS</text>
+              <text x="24" y="98" fill="#d8ccb6" font-size="34" font-weight="800" font-family="Inter Tight, sans-serif">#1</text>
+              <rect x="24" y="440" width="222" height="4" rx="2" fill="#fff" opacity=".3"/><rect x="24" y="440" width="120" height="4" rx="2" fill="#d8ccb6"/>
+            </svg>
+          </div>
+        </div>
+        <p class="cap"><b>Highlight Reels #1</b><span>Instagram Reels</span></p>
+        <div class="hover-info" lang="ko">
+          <p class="kind">숏폼 · Reels</p>
+          <h3>하이라이트 릴스 #1</h3>
+          <p>@scout_box_crew 계정에 올린 세로형 하이라이트 영상입니다. 모바일에서 보기 좋게 짧고 빠른 호흡으로 편집했습니다.</p>
+          <span class="go">눌러서 자세히 보기 →</span>
+        </div>
+      </a>
+
+      <a class="work w3" href="#work-poster" data-parallax="35">
+        <div class="frame white" data-reveal="frame">
+          <div class="mat">
+            <svg viewBox="0 0 300 400" role="img" aria-label="Matchday poster">
+              <rect width="300" height="400" fill="#111111"/>
+              <path d="M0 270 L300 150 L300 230 L0 350Z" fill="#d8ccb6"/>
+              <circle cx="205" cy="100" r="52" fill="#fff"/>
+              <path d="M205 62 l18 13 -7 21 h-22 l-7 -21z" fill="#111111"/>
+              <path d="M166 100 h18 M226 100 h18 M205 122 v18" stroke="#111111" stroke-width="4"/>
+              <text x="24" y="250" fill="#fff" font-size="96" font-weight="800" font-family="Inter Tight, sans-serif">10</text>
+              <rect x="24" y="320" width="80" height="4" fill="#fff"/>
+              <text x="24" y="360" fill="#fff" font-size="26" font-weight="800" font-family="Inter Tight, sans-serif">MATCH DAY</text>
+            </svg>
+          </div>
+        </div>
+        <p class="cap"><b>Matchday poster</b><span>Design · Photoshop</span></p>
+        <div class="hover-info" lang="ko">
+          <p class="kind">디자인 · Poster</p>
+          <h3>매치데이 포스터 제작</h3>
+          <p>경기 전 기대감을 높이는 SNS용 포스터입니다. 컨셉 기획부터 타이포그래피, 선수 이미지 합성까지 맡았습니다.</p>
+          <span class="go">눌러서 자세히 보기 →</span>
+        </div>
+      </a>
+
+      <a class="work w4" href="#work-blog" data-parallax="15">
+        <div class="frame" data-reveal="frame">
+          <div class="mat">
+            <svg viewBox="30 24 340 212" role="img" aria-label="Blog page">
+              <rect x="30" y="24" width="340" height="212" fill="#fff"/>
+              <rect x="30" y="24" width="340" height="26" fill="#ebe5db"/>
+              <circle cx="46" cy="37" r="4" fill="#d8ccb6"/><circle cx="60" cy="37" r="4" fill="#cfc5b4"/><circle cx="74" cy="37" r="4" fill="#efe8dc"/>
+              <circle cx="76" cy="84" r="20" fill="#111111"/><circle cx="76" cy="84" r="8" fill="#fff"/>
+              <rect x="106" y="72" width="110" height="12" rx="3" fill="#111111"/>
+              <rect x="106" y="90" width="80" height="8" rx="3" fill="#cfc9bf"/>
+              <rect x="290" y="72" width="60" height="22" rx="11" fill="#d8ccb6"/>
+              <rect x="50" y="116" width="300" height="2" fill="#ebe5db"/>
+              <rect x="50" y="132" width="92" height="56" rx="6" fill="#2b2a28"/>
+              <path d="M50 172 L142 160 V182 Q142 188 136 188 H56 Q50 188 50 182Z" fill="#3a3935"/>
+              <circle cx="96" cy="160" r="9" fill="#fff"/>
+              <rect x="50" y="196" width="80" height="8" rx="3" fill="#111111"/><rect x="50" y="210" width="60" height="6" rx="3" fill="#cfc9bf"/>
+              <rect x="154" y="132" width="92" height="56" rx="6" fill="#d8ccb6"/>
+              <text x="166" y="170" fill="#fff" font-size="26" font-weight="800" font-family="Inter Tight, sans-serif">2:1</text>
+              <rect x="154" y="196" width="84" height="8" rx="3" fill="#111111"/><rect x="154" y="210" width="56" height="6" rx="3" fill="#cfc9bf"/>
+              <rect x="258" y="132" width="92" height="56" rx="6" fill="#111111"/>
+              <path d="M270 176 l14 -12 12 8 16 -18 16 10" fill="none" stroke="#efe8dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="258" y="196" width="76" height="8" rx="3" fill="#111111"/><rect x="258" y="210" width="64" height="6" rx="3" fill="#cfc9bf"/>
+            </svg>
+          </div>
+        </div>
+        <p class="cap"><b>Suwon Samsung match analysis blog</b><span>Writing · Naver Blog</span></p>
+        <div class="hover-info" lang="ko">
+          <p class="kind">글 · Blog</p>
+          <h3>네이버 블로그 운영</h3>
+          <p>수원 삼성의 경기를 분석하고 리뷰합니다. 경기 장면 이미지와 함께 흐름과 전술을 정리해 팬들과 경기를 다시 읽습니다.</p>
+          <span class="go">눌러서 자세히 보기 →</span>
+        </div>
+      </a>
+
+      <a class="work w5" href="#work-reel2" data-parallax="45">
+        <div class="frame cream" data-reveal="frame">
+          <div class="mat">
+            <svg viewBox="0 0 270 480" role="img" aria-label="Instagram Reels highlight 2">
+              <defs><linearGradient id="rg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3935"/><stop offset="1" stop-color="#111111"/></linearGradient></defs>
+              <rect width="270" height="480" fill="url(#rg2)"/>
+              <path d="M0 330 L270 250 L270 300 L0 380Z" fill="#d8ccb6" opacity=".9"/>
+              <circle cx="190" cy="170" r="16" fill="#fff"/>
+              <path d="M60 260 Q120 150 190 170" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/>
+              <circle cx="135" cy="210" r="34" fill="#000" opacity=".35"/><path d="M125 194 l26 16 -26 16z" fill="#fff"/>
+              <text x="24" y="60" fill="#fff" font-size="34" font-weight="800" font-family="Inter Tight, sans-serif">REELS</text>
+              <text x="24" y="98" fill="#d8ccb6" font-size="34" font-weight="800" font-family="Inter Tight, sans-serif">#2</text>
+              <rect x="24" y="440" width="222" height="4" rx="2" fill="#fff" opacity=".3"/><rect x="24" y="440" width="70" height="4" rx="2" fill="#d8ccb6"/>
+            </svg>
+          </div>
+        </div>
+        <p class="cap"><b>Highlight Reels #2</b><span>Instagram Reels</span></p>
+        <div class="hover-info" lang="ko">
+          <p class="kind">숏폼 · Reels</p>
+          <h3>하이라이트 릴스 #2</h3>
+          <p>@scout_box_crew 계정에 올린 두 번째 세로형 하이라이트 영상입니다. 결정적인 장면을 중심으로 빠르게 구성했습니다.</p>
+          <span class="go">눌러서 자세히 보기 →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- 액자 위에 마우스를 올렸을 때 주변을 덮는 검정 막 -->
+<div class="dim" id="dim" aria-hidden="true"></div>
+
+<!-- ============ 작품 상세 화면 (액자를 누르면 열림) ============ -->
+<section class="detail" lang="ko" id="work-highlight" hidden aria-label="축구 하이라이트 영상 제작">
+  <div class="d-in">
+    <a class="close" href="#projects">닫기 ✕</a>
+    <div class="d-media">
+      <video controls playsinline preload="none" poster="media/highlight-poster.jpg" aria-label="조도현 축구 하이라이트 영상">
+        <source src="media/highlight.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="d-info">
+      <p class="kind">영상 · Video</p>
+      <h2>축구 하이라이트 영상 제작</h2>
+      <dl>
+        <dt>목표</dt><dd>90분 경기의 핵심 장면을 짧고 몰입감 있는 영상으로 전달</dd>
+        <dt>역할</dt><dd>장면 선별, 컷 편집, 자막·그래픽, 사운드 연출</dd>
+        <dt>성과</dt><dd class="todo">조회수·반응 등 실제 수치를 입력하세요</dd>
+      </dl>
+      <ul class="tags"><li>Premiere Pro</li><li>After Effects</li><li>숏폼</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="detail" lang="ko" id="work-reel1" hidden aria-label="하이라이트 릴스 1">
+  <div class="d-in">
+    <a class="close" href="#projects">닫기 ✕</a>
+    <div class="d-media tall"></div>
+    <div class="d-info">
+      <p class="kind">숏폼 · Reels</p>
+      <h2>하이라이트 릴스 #1</h2>
+      <dl>
+        <dt>목표</dt><dd>모바일에서 빠르게 소비되는 세로형 하이라이트로 팬 반응 끌어내기</dd>
+        <dt>역할</dt><dd>장면 선별, 세로 화면 편집, 자막, 음악 연출</dd>
+        <dt>성과</dt><dd class="todo">조회수·좋아요 수를 입력하세요</dd>
+      </dl>
+      <a class="reel" href="https://www.instagram.com/reel/DgrAYgJsYkT/" target="_blank" rel="noopener noreferrer">
+        <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+        <span><b>인스타그램에서 보기</b><small>@scout_box_crew 릴스</small></span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="detail" lang="ko" id="work-poster" hidden aria-label="매치데이 포스터 제작">
+  <div class="d-in">
+    <a class="close" href="#projects">닫기 ✕</a>
+    <div class="d-media tall"></div>
+    <div class="d-info">
+      <p class="kind">디자인 · Poster</p>
+      <h2>매치데이 포스터 제작</h2>
+      <dl>
+        <dt>목표</dt><dd>경기 전 기대감을 높이는 SNS용 매치데이 포스터</dd>
+        <dt>역할</dt><dd>컨셉 기획, 타이포그래피, 선수 이미지 합성</dd>
+        <dt>성과</dt><dd class="todo">게시물 반응·활용처 등을 입력하세요</dd>
+      </dl>
+      <ul class="tags"><li>Photoshop</li><li>SNS</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="detail" lang="ko" id="work-blog" hidden aria-label="네이버 블로그 운영">
+  <div class="d-in">
+    <a class="close" href="#projects">닫기 ✕</a>
+    <div class="d-media"></div>
+    <div class="d-info">
+      <p class="kind">글 · Blog</p>
+      <h2>네이버 블로그 운영</h2>
+      <dl>
+        <dt>목표</dt><dd>수원 삼성의 경기를 분석하고 리뷰해 팬들과 경기를 다시 읽는 공간 만들기</dd>
+        <dt>역할</dt><dd>경기 분석, 리뷰 작성, 경기 장면 이미지 편집, 꾸준한 포스팅 관리</dd>
+        <dt>성과</dt><dd class="todo">방문자 수·이웃 수 등을 입력하세요</dd>
+      </dl>
+      <ul class="tags"><li>수원 삼성</li><li>경기 분석</li><li>경기 리뷰</li><li>네이버 블로그</li></ul>
+      <a class="reel" href="https://blog.naver.com/jdh2401" target="_blank" rel="noopener noreferrer">
+        <svg class="ig blog" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h8M8 7h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><b>블로그 바로가기</b><small>blog.naver.com/jdh2401</small></span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="detail" lang="ko" id="work-reel2" hidden aria-label="하이라이트 릴스 2">
+  <div class="d-in">
+    <a class="close" href="#projects">닫기 ✕</a>
+    <div class="d-media tall"></div>
+    <div class="d-info">
+      <p class="kind">숏폼 · Reels</p>
+      <h2>하이라이트 릴스 #2</h2>
+      <dl>
+        <dt>목표</dt><dd>결정적인 장면을 중심으로 짧고 강렬한 세로형 하이라이트 만들기</dd>
+        <dt>역할</dt><dd>장면 선별, 세로 화면 편집, 자막, 음악 연출</dd>
+        <dt>성과</dt><dd class="todo">조회수·좋아요 수를 입력하세요</dd>
+      </dl>
+      <a class="reel" href="https://www.instagram.com/reel/DgglNgAPXC0/" target="_blank" rel="noopener noreferrer">
+        <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+        <span><b>인스타그램에서 보기</b><small>@scout_box_crew 릴스</small></span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ABOUT : 소개 + 액자에 걸린 이력서 ============ -->
+<section class="about band" id="about">
+  <div class="wrap two">
+    <div class="about-body" data-reveal>
+      <p class="label">About</p>
+      <h2>Finding new ways<br>to meet fans<br>beyond the stadium</h2>
+      <p>Hi, I'm DoHyun CHO, a sports marketer. I recreate the decisive moments of football matches as videos and posters, and I analyze and review Suwon Samsung matches on my blog.</p>
+      <p>I believe great sports content goes beyond the scoreline and carries emotion. I read how fans respond through the numbers and bring what I learn into the next piece of content.</p>
+      <a class="btn line" href="#contact">Request résumé</a>
+    </div>
+
+    <div class="piece resume">
+      <div class="frame" data-reveal="frame">
+        <div class="mat">
+          <div class="paper">
+            <p class="doc-label">Résumé</p>
+            <h3>DoHyun CHO</h3>
+            <p class="doc-role">Sports Marketer · Content Creator</p>
+            <dl>
+              <dt>Focus</dt><dd>Video · Design · Blog</dd>
+              <dt>Video</dt><dd>Football highlight editing, short-form Reels</dd>
+              <dt>Design</dt><dd>Matchday posters, social graphics</dd>
+              <dt>Blog</dt><dd>Suwon Samsung match analysis · reviews</dd>
+              <dt>Contact</dt><dd>jdh2401@naver.com</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Résumé · DoHyun CHO</b><span>Full résumé available on request.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SKILLS : 액자로 건 역량 (script.js 의 skills 목록으로 그려짐) ============ -->
+<section class="skills band" id="skills">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Skills</h2>
+      <p>Tools and work, by discipline.</p>
+    </div>
+    <div class="skill-wall" id="skillGrid"></div>
+    <p class="note">Sample content. Replace with the tools you actually use.</p>
+  </div>
+</section>
+
+<!-- ============ 5. EXPERIENCE : 액자로 건 경력 (script.js 의 career 목록으로 그려짐) ============ -->
+<section class="experience band" id="experience">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Experience</h2>
+      <p>The path so far.</p>
+    </div>
+    <ol class="exhibit" id="timeline"></ol>
+    <p class="note">Sample content. Replace with your real experience.</p>
+  </div>
+</section>
+
+<!-- ============ 6. CONTACT : 검은 바탕 · 영어 ============ -->
+<section class="contact band" id="contact" lang="en">
+  <div class="wrap">
+    <p class="label" data-reveal>Contact</p>
+    <h2 data-reveal>Let's work together.</h2>
+    <p class="lead" data-reveal>Open to collaborations, content projects and opportunities in sports marketing. Feel free to get in touch.</p>
+    <div class="contact-row" data-reveal>
+      <a class="mail" href="mailto:jdh2401@naver.com">jdh2401@naver.com</a>
+      <button class="btn ghost" id="copyMail" type="button">Copy email</button>
+    </div>
+    <ul class="social" data-reveal>
+      <li>
+        <a href="https://www.instagram.com/jodo._.h/" target="_blank" rel="noopener noreferrer">
+          <svg class="ig" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
+          </svg>
+          <span>Instagram<small>@jodo._.h</small></span>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </li>
+      <li>
+        <a href="https://blog.naver.com/jdh2401" target="_blank" rel="noopener noreferrer">
+          <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11h8M8 15h8M8 7h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Blog<small>blog.naver.com/jdh2401</small></span>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot band" lang="en">
+  <div class="wrap foot-in">
+    <span>© 2026 DoHyun CHO. All rights reserved.</span>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# 영상 원본·변환본은 올리지 않습니다 (선수 얼굴·이름 포함, 용량 큼)
+*.mp4
+*.mov
+*.webm
+
+# 비밀 값이 들어갈 수 있는 파일
+.env
+.env.*
+*.pem
+*.key
+secrets*
+
+# 운영체제 · 편집기 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
