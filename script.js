@@ -6,7 +6,7 @@
     { title: 'Video', items: ['Premiere Pro', 'After Effects', 'CapCut', 'Short-form editing'] },
     { title: 'AI', items: ['Claude', 'GPT', 'Midjourney', 'Gemini'] },
     { title: 'Blog', items: ['Match analysis', 'Match reviews', 'Naver Blog', 'Image editing'] },
-    { title: 'Marketing', items: ['Social media', 'Content planning', 'Fan data analysis', 'Campaign planning'] }
+    { title: 'Data', items: ['SQL', 'Data analysis (ADsP)', 'Applied statistics', 'AI sports data analysis'] }
   ];
 
   // Chapter IV 활동 (이력서의 대외활동 · 교육/연수)
