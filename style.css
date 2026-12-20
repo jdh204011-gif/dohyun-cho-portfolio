@@ -1,3 +1,7 @@
+/* 영어 글꼴 Zodiak (Fontshare, ITF Free Font License)
+   GitHub 사이트: index.html의 Fontshare 주소에서 불러옴 (글꼴 파일은 저장소에 올리지 않음)
+   Claude 페이지: 함께 넣은 fonts/ 파일을 씀 */
+@font-face{font-family:"Zodiak Local";src:url("fonts/Zodiak-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* =========================================================
    색상 · 글꼴 변수 — 여기만 바꾸면 전체 분위기가 바뀝니다
    흰색 · 크림색 · 검은색만 사용합니다
@@ -12,9 +16,9 @@
   --card:light-dark(#ffffff,#1d1c1a);      /* 작품 설명 카드 */
   --glow:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.04));
   --wire:light-dark(rgba(0,0,0,.4),rgba(255,255,255,.3));
-  --head:"Inter Tight","Pretendard",system-ui,sans-serif;
-  --body:"Inter Tight","Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --en:"Inter Tight",system-ui,sans-serif;
+  --head:"Zodiak Local","Zodiak","Pretendard",Georgia,serif;
+  --body:"Zodiak Local","Zodiak","Pretendard",Georgia,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Zodiak Local","Zodiak",Georgia,serif;
 }
 :root[data-theme=light]{color-scheme:dark}
 :root[data-theme=dark]{color-scheme:dark}
@@ -24,7 +28,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.7 var(--body);overflow-x:clip;word-break:keep-all}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:600}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:400}
 h2{font-size:clamp(30px,4.2vw,46px)}
 h3{font-size:clamp(20px,2.2vw,26px)}
 p{margin:0 0 1em}
@@ -104,7 +108,7 @@ html{background-color:#0a0a09;
 .hero{padding-top:clamp(104px,14vh,150px);padding-bottom:0}
 .hero-in{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .role{color:var(--mute);margin-bottom:14px}
-.hero h1{font-size:clamp(48px,7vw,88px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:400;letter-spacing:-.025em;line-height:1}
 .hero .lead{margin:20px 0 0;font-size:17px;max-width:32em;color:var(--mute)}
 .hero-note{justify-self:end;max-width:24em;font-size:15px;line-height:1.7;color:var(--mute)}
 .hero-note b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
@@ -296,5 +300,5 @@ body.locked{overflow:hidden}
 }
 
 /* 한국어로 남긴 액자 설명 · 상세 화면은 한글 글꼴 우선 */
-[lang=ko]{font-family:"Pretendard",system-ui,sans-serif}
+[lang=ko]{font-family:"Zodiak Local","Zodiak","Pretendard",system-ui,sans-serif}
 .video-fallback{margin:0}.video-fallback img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.video-fallback figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
