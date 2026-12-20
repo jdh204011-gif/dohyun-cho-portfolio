@@ -9,10 +9,22 @@
     { title: 'Marketing', items: ['Social media', 'Content planning', 'Fan data analysis', 'Campaign planning'] }
   ];
 
-  const career = [
-    { date: '2026', title: 'Naver Blog', desc: 'Ongoing Suwon Samsung match analysis and reviews' },
-    { date: '2025', title: 'Football content channel', desc: 'Regular highlight videos and matchday posters' },
-    { date: '2024', title: 'Sports marketing course', desc: 'Sports industry, fan marketing and sponsorship basics' }
+  // Chapter IV 활동 (이력서의 대외활동 · 교육/연수)
+  const activities = [
+    { months: 'Jan – Dec', year: '2026', title: 'SCOUT BOX Crew', org: 'Spoit Inc.', desc: 'Filmed youth football tournaments and produced highlight videos.' },
+    { months: 'Aug – Sep', year: '2026', title: 'Team Gukdaedeul Supporters', org: 'Gukdaedeul Inc.', desc: 'Planned and shot long- and short-form social media content.' },
+    { months: 'Oct – Nov', year: '2026', title: 'Sports Data Analysis Program', org: 'Korea Sports Promotion Foundation', desc: 'Sports data analysis with AI, and building and sharing analysis tools.' },
+    { months: 'January', year: '2026', title: 'AI Career Maker Camp', org: 'CreAItive Lab', desc: 'Generative AI for images, video and résumé building.' },
+    { months: 'June', year: '2025', title: 'Sports Agent Summer Academy', org: 'Korea Sports Agent Association', desc: 'Training on sports agency work and the sports industry.' }
+  ];
+
+  // Chapter III 자격증 · 어학
+  const certs = [
+    { name: 'SQLD', detail: 'SQL Developer', org: 'Korea Data Agency', date: 'Dec 2026' },
+    { name: 'ADsP', detail: 'Data Analytics Semi-Professional', org: 'Korea Data Agency', date: 'Jun 2026' },
+    { name: 'Computer Specialist', detail: 'Spreadsheet & Database, Level 2', org: 'Korea Chamber of Commerce and Industry', date: 'Aug 2026' },
+    { name: 'Sports Instructor', detail: 'Level 2', org: 'Ministry of Culture, Sports and Tourism', date: 'Dec 2022' },
+    { name: 'TOEIC Speaking', detail: 'IH · 150', org: 'English speaking test', date: 'Mar 2026' }
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,13 +44,23 @@
     </div>`
   ).join('');
 
-  // 경력: 액자 안에는 연도, 액자 아래에는 작품 설명처럼 제목과 내용
-  document.getElementById('timeline').innerHTML = career.map((c, i) =>
+  // 활동: 액자 안에는 기간, 액자 아래 명판에는 활동명 · 기관 · 내용
+  document.getElementById('timeline').innerHTML = activities.map((a, i) =>
     `<li class="piece">
-      <div class="frame ${frameKinds[(i + 1) % 3]}" data-reveal="frame" data-delay="${i * 0.15}">
-        <div class="mat"><div class="paper year"><time>${esc(c.date)}</time></div></div>
+      <div class="frame ${frameKinds[(i + 1) % 3]}" data-reveal="frame" data-delay="${(i % 3) * 0.15}">
+        <div class="mat"><div class="paper year"><time><small>${esc(a.months)}</small>${esc(a.year)}</time></div></div>
       </div>
-      <p class="cap"><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></p>
+      <p class="cap"><b>${esc(a.title)}</b><span class="by">${esc(a.org)}</span><span>${esc(a.desc)}</span></p>
+    </li>`
+  ).join('');
+
+  // 자격증: 작은 증서 액자
+  document.getElementById('certList').innerHTML = certs.map((c, i) =>
+    `<li class="piece">
+      <div class="frame ${i % 2 ? 'cream' : ''}" data-reveal="frame" data-delay="${i * 0.1}">
+        <div class="mat"><div class="paper cert"><b>${esc(c.name)}</b><small>${esc(c.detail)}</small></div></div>
+      </div>
+      <p class="cap"><span class="by">${esc(c.org)}</span><span>${esc(c.date)}</span></p>
     </li>`
   ).join('');
 
