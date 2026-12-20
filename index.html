@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DoHyun CHO Portfolio</title>
-<meta name="claude:search" content="영어로 된 스포츠 마케터의 원페이지 포트폴리오 사이트입니다. 축구 하이라이트 영상, 경기 포스터, 블로그 운영 작품을 첫 화면부터 갤러리 벽에 걸린 액자처럼 보여주고, 액자에 마우스를 올리면 주변이 어두워지며 설명이 나타나고 누르면 상세 화면이 열립니다. 소개, 역량, 경력, 연락처 섹션도 스크롤 애니메이션과 함께 담았습니다. 교차점에서 금빛이 번지는 아가일 선 무늬가 있는 어두운 전시실 벽에 조명이 비추는 분위기로, 검정·크림·흰색 액자를 건 갤러리 스타일로, 이력서와 역량, 경력도 액자 안에 담았고 연락처는 검은 바탕의 영어 섹션입니다.">
-<script>document.documentElement.classList.add('js')</script>
+<meta name="claude:search" content="전시회처럼 꾸민 영어 원페이지 스포츠 마케터 포트폴리오입니다. 처음 들어오면 전시장 문이 열리며 전시 제목이 나타나고, 작품·작가 소개·역량·경력이 Room I~IV 전시실로 나뉘어 이어집니다. 축구 하이라이트 영상, 릴스, 포스터, 블로그 작품이 액자로 걸려 있고 액자마다 미술관식 작품 명판이 붙어 있으며, 마우스를 올리면 주변이 어두워지며 설명이 나오고 누르면 상세 화면이 열립니다. 금빛 아가일 선 무늬가 있는 어두운 갤러리 벽 분위기입니다.">
+<script>
+/* 첫 방문(이 탭에서 처음)일 때만 전시장 문 열림 연출을 보여줍니다 */
+(function(){var d=document.documentElement,s=null;d.classList.add('js');
+try{s=sessionStorage.getItem('entered')}catch(e){}
+if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.test(location.hash))d.classList.add('intro');})();
+</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,700,800&amp;display=swap">
@@ -15,14 +20,29 @@
 </head>
 <body>
 
-<!-- ============ 상단 내비게이션 ============ -->
+<!-- ============ 입장 연출 : 전시장 문이 열림 ============
+     전시 제목을 바꾸려면 아래 ent-title 과 첫 화면의 show-title 두 곳을 고치세요. -->
+<div class="entrance" id="entrance">
+  <div class="portal">
+    <div class="door left"><i class="handle"></i></div>
+    <div class="door right"><i class="handle"></i></div>
+  </div>
+  <div class="ent-sign">
+    <p>DoHyun CHO</p>
+    <p class="ent-title">Moments on the Pitch</p>
+    <p>A portfolio exhibition · 2026</p>
+  </div>
+  <button class="ent-skip" id="entSkip" type="button">Skip intro</button>
+</div>
+
+<!-- ============ 상단 내비게이션 : 전시실 안내 ============ -->
 <header class="nav" id="top">
   <div class="nav-in">
-    <nav class="links scroll" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
+    <nav class="links scroll" aria-label="Rooms">
+      <a href="#projects"><i>I</i>Works</a>
+      <a href="#about"><i>II</i>Artist</a>
+      <a href="#skills"><i>III</i>Craft</a>
+      <a href="#experience"><i>IV</i>Archive</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -37,8 +57,9 @@
 <section class="hero band" id="hero">
   <div class="hero-in">
     <div class="hero-text">
-      <p class="role">Sports Marketer · Content Creator</p>
+      <p class="role show-title">Moments on the Pitch <span>— a portfolio exhibition by</span></p>
       <h1>DoHyun CHO</h1>
+      <p class="sub">Sports Marketer · Content Creator</p>
       <p class="lead">From football highlight videos and matchday posters to match-analysis blogging, I turn moments on the pitch into content.</p>
     </div>
     <p class="hero-note">
@@ -46,7 +67,6 @@
       <a href="mailto:jdh2401@naver.com">jdh2401@naver.com</a><br>
       Instagram <a href="https://www.instagram.com/jodo._.h/" target="_blank" rel="noopener noreferrer">@jodo._.h</a>
     </p>
-    <p class="hint"><b>Projects</b><span>Hover over a frame to read about it. Click to open it.</span></p>
   </div>
 </section>
 
@@ -57,6 +77,11 @@
      - .frame 에 cream / white 클래스를 붙이면 액자 색이 바뀝니다. -->
 <section class="projects band" id="projects">
   <div class="wrap">
+    <header class="room-head" data-reveal>
+      <p class="room-no">Room I</p>
+      <h2>Works</h2>
+      <p class="room-text">Five works across video, short-form, design and writing. Hover over a frame to read about it, and click to step closer.</p>
+    </header>
 
     <div class="wall">
 
@@ -64,7 +89,7 @@
         <div class="frame" data-reveal="frame">
           <div class="mat"><img src="media/highlight-poster.jpg" alt="A scene from the football highlight video" width="1280" height="720"></div>
         </div>
-        <p class="cap"><b>Football highlight video</b><span>Video · 3:42</span></p>
+        <p class="cap"><small>No. 01</small><b>Football Highlight Film</b><span class="by">DoHyun CHO</span><span>Video · 3 min 42 s</span></p>
         <div class="hover-info" lang="ko">
           <p class="kind">영상 · Video</p>
           <h3>축구 하이라이트 영상 제작</h3>
@@ -87,7 +112,7 @@
             </svg>
           </div>
         </div>
-        <p class="cap"><b>Highlight Reels #1</b><span>Instagram Reels</span></p>
+        <p class="cap"><small>No. 02</small><b>Highlight Reels #1</b><span class="by">DoHyun CHO</span><span>Short-form video · Instagram Reels</span></p>
         <div class="hover-info" lang="ko">
           <p class="kind">숏폼 · Reels</p>
           <h3>하이라이트 릴스 #1</h3>
@@ -111,7 +136,7 @@
             </svg>
           </div>
         </div>
-        <p class="cap"><b>Matchday poster</b><span>Design · Photoshop</span></p>
+        <p class="cap"><small>No. 03</small><b>Matchday Poster</b><span class="by">DoHyun CHO</span><span>Graphic design · Photoshop</span></p>
         <div class="hover-info" lang="ko">
           <p class="kind">디자인 · Poster</p>
           <h3>매치데이 포스터 제작</h3>
@@ -145,7 +170,7 @@
             </svg>
           </div>
         </div>
-        <p class="cap"><b>Suwon Samsung match analysis blog</b><span>Writing · Naver Blog</span></p>
+        <p class="cap"><small>No. 04</small><b>Suwon Samsung Match Analysis</b><span class="by">DoHyun CHO</span><span>Writing · Naver Blog</span></p>
         <div class="hover-info" lang="ko">
           <p class="kind">글 · Blog</p>
           <h3>네이버 블로그 운영</h3>
@@ -170,7 +195,7 @@
             </svg>
           </div>
         </div>
-        <p class="cap"><b>Highlight Reels #2</b><span>Instagram Reels</span></p>
+        <p class="cap"><small>No. 05</small><b>Highlight Reels #2</b><span class="by">DoHyun CHO</span><span>Short-form video · Instagram Reels</span></p>
         <div class="hover-info" lang="ko">
           <p class="kind">숏폼 · Reels</p>
           <h3>하이라이트 릴스 #2</h3>
@@ -291,10 +316,15 @@
 
 <!-- ============ 3. ABOUT : 소개 + 액자에 걸린 이력서 ============ -->
 <section class="about band" id="about">
-  <div class="wrap two">
+  <div class="wrap">
+    <header class="room-head" data-reveal>
+      <p class="room-no">Room II</p>
+      <h2>The Artist</h2>
+      <p class="room-text">An introduction to DoHyun CHO, with the résumé behind the works.</p>
+    </header>
+  <div class="two">
     <div class="about-body" data-reveal>
-      <p class="label">About</p>
-      <h2>Finding new ways<br>to meet fans<br>beyond the stadium</h2>
+      <h3 class="statement">Finding new ways<br>to meet fans<br>beyond the stadium</h3>
       <p>Hi, I'm DoHyun CHO, a sports marketer. I recreate the decisive moments of football matches as videos and posters, and I analyze and review Suwon Samsung matches on my blog.</p>
       <p>I believe great sports content goes beyond the scoreline and carries emotion. I read how fans respond through the numbers and bring what I learn into the next piece of content.</p>
       <a class="btn line" href="#contact">Request résumé</a>
@@ -317,18 +347,20 @@
           </div>
         </div>
       </div>
-      <p class="cap"><b>Résumé · DoHyun CHO</b><span>Full résumé available on request.</span></p>
+      <p class="cap"><b>Résumé</b><span class="by">DoHyun CHO</span><span>Full résumé available on request</span></p>
     </div>
+  </div>
   </div>
 </section>
 
 <!-- ============ 4. SKILLS : 액자로 건 역량 (script.js 의 skills 목록으로 그려짐) ============ -->
 <section class="skills band" id="skills">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2>Skills</h2>
-      <p>Tools and work, by discipline.</p>
-    </div>
+    <header class="room-head" data-reveal>
+      <p class="room-no">Room III</p>
+      <h2>Tools &amp; Craft</h2>
+      <p class="room-text">The tools and skills behind the works, grouped by discipline.</p>
+    </header>
     <div class="skill-wall" id="skillGrid"></div>
     <p class="note">Sample content. Replace with the tools you actually use.</p>
   </div>
@@ -337,10 +369,11 @@
 <!-- ============ 5. EXPERIENCE : 액자로 건 경력 (script.js 의 career 목록으로 그려짐) ============ -->
 <section class="experience band" id="experience">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2>Experience</h2>
-      <p>The path so far.</p>
-    </div>
+    <header class="room-head" data-reveal>
+      <p class="room-no">Room IV</p>
+      <h2>Archive</h2>
+      <p class="room-text">The path so far, one year at a time.</p>
+    </header>
     <ol class="exhibit" id="timeline"></ol>
     <p class="note">Sample content. Replace with your real experience.</p>
   </div>

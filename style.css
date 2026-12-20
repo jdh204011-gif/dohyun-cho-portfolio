@@ -99,6 +99,7 @@ html{background-color:#0a0a09;
 .links a{position:relative;padding:10px 12px;text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .3s}
 .links a:hover,.links a.on{color:var(--ink)}
+.links i{font-style:normal;font-size:13px;color:#b9ad97;margin-right:6px}
 .links a:hover::after,.links a.on::after{transform:none}
 .nav.solid{background:color-mix(in srgb,var(--wall) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .progress{height:2px}
@@ -108,6 +109,9 @@ html{background-color:#0a0a09;
 .hero{padding-top:clamp(104px,14vh,150px);padding-bottom:0}
 .hero-in{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .role{color:var(--mute);margin-bottom:14px}
+.show-title{color:#d8ccb6;font-size:clamp(18px,1.8vw,22px)}
+.show-title span{color:var(--mute);font-size:15px}
+.sub{color:var(--ink);font-size:17px;margin:18px 0 0}
 .hero h1{font-size:clamp(52px,8vw,104px);font-weight:400;letter-spacing:-.025em;line-height:1}
 .hero .lead{margin:20px 0 0;font-size:17px;max-width:32em;color:var(--mute)}
 .hero-note{justify-self:end;max-width:24em;font-size:15px;line-height:1.7;color:var(--mute)}
@@ -117,7 +121,7 @@ html{background-color:#0a0a09;
 .hint{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .hint b{color:var(--ink);font-weight:600}
 .hero-text>*,.hero-note,.hint{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}
+.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.25s}
 .hero-note{animation-delay:.3s}.hint{animation-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 
@@ -142,16 +146,19 @@ html{background-color:#0a0a09;
 .frame::after{content:"";position:absolute;left:50%;bottom:calc(100% + 30px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#8f8a82;box-shadow:0 2px 3px rgba(0,0,0,.4)}
 .mat{background:#fbf9f4;padding:clamp(10px,7%,40px);box-shadow:inset 0 2px 6px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.05)}
 .mat img,.mat svg{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-.cap{margin:18px 0 0;display:grid;gap:2px;transition:color .4s}
-.cap b{font-size:16px;font-weight:600}
-.cap span{color:var(--mute);font-size:14px;transition:color .4s}
+/* 작품 명판 : 미술관 벽에 붙은 작은 라벨 */
+.cap{margin:22px 0 0;display:inline-grid;gap:1px;width:fit-content;max-width:min(100%,300px);padding:12px 16px 13px;background:#f3efe7;color:#1a1918;line-height:1.4;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 0 rgba(0,0,0,.35),0 10px 20px -12px rgba(0,0,0,.7)}
+.cap small{font-size:13px;color:#7a746b;margin-bottom:5px}
+.cap b{font-size:15px;font-weight:700}
+.cap span{color:#5d574f;font-size:13px}
+.cap .by{color:#1a1918;margin-bottom:2px}
 
 /* 마우스를 올렸을 때: 주변은 검게 흐려지고 오른쪽에 흰 글씨 설명 */
 .dim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility .45s}
 .dim.on{opacity:1;visibility:visible}
 .work.active{z-index:70}
 .js .work.active .frame{transform:scale(1.04);transition-duration:.5s}
-.work.active .cap,.work.active .cap span{color:#fff}
 .hover-info{position:absolute;top:0;left:calc(100% + clamp(24px,3vw,48px));width:min(340px,30vw);color:#fff;opacity:0;transform:translateX(-16px);pointer-events:none;transition:opacity .4s .05s,transform .4s .05s}
 .work.flipside .hover-info{left:auto;right:calc(100% + clamp(24px,3vw,48px));transform:translateX(16px);text-align:right}
 .work.active .hover-info{opacity:1;transform:none}
@@ -206,7 +213,7 @@ body.locked{overflow:hidden}
 
 /* ---------- 3. ABOUT : 소개 + 액자 속 이력서 ---------- */
 .about .two{align-items:center}
-.about h2{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.03em;margin-bottom:28px}
+.about .statement{font-size:clamp(30px,4vw,48px);letter-spacing:-.015em;margin-bottom:28px}
 .about-body p{font-size:17px;color:var(--mute)}
 .about-body .label{font-size:14px}
 .about-body .btn{margin-top:12px}
@@ -237,6 +244,7 @@ body.locked{overflow:hidden}
 .paper.year{aspect-ratio:4/3;display:grid;place-items:center}
 .year time{font:300 clamp(44px,5vw,72px)/1 var(--en);letter-spacing:-.04em}
 .exhibit .cap span{line-height:1.5}
+.exhibit .cap .by{display:none}
 
 @media (max-width:900px){
   .skill-wall,.exhibit{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -302,3 +310,63 @@ body.locked{overflow:hidden}
 /* 한국어로 남긴 액자 설명 · 상세 화면은 한글 글꼴 우선 */
 [lang=ko]{font-family:"Zodiak Local","Zodiak","Pretendard",system-ui,sans-serif}
 .video-fallback{margin:0}.video-fallback img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.video-fallback figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
+
+/* =========================================================
+   전시실(Room) 입구 벽글씨
+   ========================================================= */
+.room-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:14px 48px;padding-top:26px;border-top:1px solid var(--line);margin-bottom:clamp(24px,4vw,48px)}
+.room-no{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0;color:#d8ccb6;font-size:15px}
+.room-no::after{content:"";width:56px;height:1px;background:#d8ccb6;opacity:.6}
+.room-head h2{font-size:clamp(44px,6.4vw,80px);line-height:1}
+.room-text{justify-self:end;max-width:30em;margin:0;color:var(--mute)}
+.projects{padding-top:clamp(40px,5vw,64px)}
+.projects .room-head{margin-bottom:0}
+.projects .room-head h2{font-size:clamp(34px,4vw,52px)}
+@media (max-width:700px){.room-head{grid-template-columns:minmax(0,1fr)}.room-text{justify-self:start}}
+
+/* =========================================================
+   입장 연출 : 벽에 걸린 전시 제목 + 문틀 안의 양문
+   닫힌 문 → 문틈의 빛 → 문이 안쪽으로 열림 → 안으로 걸어 들어가듯 확대되며 사라짐
+   head 의 스크립트가 처음 방문일 때만 html 에 intro 를 붙입니다
+   ========================================================= */
+.entrance{display:none}
+.intro .entrance{display:block;position:fixed;inset:0;z-index:200;overflow:hidden;transition:opacity 1s ease .25s;
+  background:radial-gradient(ellipse 55% 40% at 50% 0,rgba(255,226,180,.13),transparent 70%),var(--argyle-lines) center top,linear-gradient(180deg,#1a1712,#0e0d0b 70%,#0a0908)}
+.intro:not(.entered){overflow:hidden}
+.intro:not(.entered) .hero-text>*,.intro:not(.entered) .hero-note{animation-play-state:paused}
+/* 바닥 */
+.entrance::before{content:"";position:absolute;left:0;right:0;bottom:0;height:8vh;background:linear-gradient(180deg,#15130f,#080706);box-shadow:0 -1px 0 rgba(216,204,182,.14)}
+/* 벽에 걸린 전시 제목 */
+.ent-sign{position:absolute;left:0;right:0;top:clamp(40px,8vh,96px);display:grid;justify-items:center;gap:8px;padding-inline:24px;text-align:center;color:#b9ad97;font-size:15px;
+  transition:opacity .6s ease,transform .6s ease;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.ent-sign p{margin:0}
+.ent-title{font-size:clamp(34px,5.2vw,68px);line-height:1.08;color:#f4ecdc}
+/* 문틀 · 문 뒤의 빛 */
+.portal{position:absolute;left:0;right:0;bottom:8vh;margin-inline:auto;width:min(64vw,620px);height:min(56vh,600px);perspective:1400px;transform-origin:50% 100%;
+  background:radial-gradient(ellipse 60% 75% at 50% 65%,#fff8ea,#ecdcb9 40%,#a58c5e 80%,#5a4a30);
+  box-shadow:0 0 0 14px #0c0b09,0 0 0 15px rgba(216,204,182,.32),0 0 0 22px #0c0b09,0 -10px 80px rgba(255,226,180,.08);
+  transition:transform 1.3s cubic-bezier(.5,0,.3,1)}
+.door{position:absolute;top:0;bottom:0;width:50%;
+  background:var(--argyle-lines) center top,linear-gradient(90deg,#15130f,#221e19 50%,#15130f);
+  box-shadow:inset 0 0 0 1px rgba(216,204,182,.16);
+  transition:transform 1.8s cubic-bezier(.55,.05,.25,1) .1s,filter 1.8s ease .1s}
+.door.left{left:0;transform-origin:left center}
+.door.right{right:0;transform-origin:right center}
+/* 문 안의 몰딩 두 칸 */
+.door::before,.door::after{content:"";position:absolute;left:14%;right:14%;border:1px solid rgba(216,204,182,.22);box-shadow:inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 6px rgba(216,204,182,.1)}
+.door::before{top:8%;height:38%}
+.door::after{bottom:8%;height:40%}
+/* 놋쇠 손잡이 */
+.handle{position:absolute;top:calc(52% - 44px);width:5px;height:88px;border-radius:3px;background:linear-gradient(90deg,#7d6638,#e2c88e 45%,#8a7140);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.left .handle{right:6%}.right .handle{left:6%}
+/* 문틈으로 새어 나오는 빛 */
+.portal::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff3d6;box-shadow:0 0 16px 3px rgba(255,232,186,.55),0 0 60px 14px rgba(255,220,160,.16);animation:gap 1.4s ease-in-out infinite alternate;transition:opacity .4s}
+@keyframes gap{from{opacity:.55}to{opacity:1}}
+.ent-skip{position:absolute;z-index:3;right:max(4vw,16px);bottom:max(3vh,16px);min-height:44px;padding:0 20px;font:15px var(--en);color:#e9dfcc;background:rgba(13,12,10,.6);border:1px solid rgba(233,223,204,.4);cursor:pointer;transition:background .2s,color .2s}
+.ent-skip:hover{background:#e9dfcc;color:#111}
+.entrance.open .portal::after{animation:none;opacity:0}
+.entrance.open .door.left{transform:rotateY(84deg);filter:brightness(.5)}
+.entrance.open .door.right{transform:rotateY(-84deg);filter:brightness(.5)}
+.entrance.gone{opacity:0;pointer-events:none}
+.entrance.gone .portal{transform:scale(1.9)}
+.entrance.gone .ent-sign{opacity:0;transform:translateY(-20px)}
