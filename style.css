@@ -343,3 +343,4 @@ body.locked{overflow:hidden}
 .projects .room-head{margin-bottom:0}
 .projects .room-head h2{font-size:clamp(34px,4vw,52px)}
 @media (max-width:700px){.room-head{grid-template-columns:minmax(0,1fr)}.room-text{justify-self:start}}
+.tall .still img{aspect-ratio:auto}
