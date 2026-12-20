@@ -197,31 +197,6 @@
   route();
 
   /* =========================================================
-     6. 영상 파일이 없는 곳(예: GitHub)에서는 표지 사진으로 대신 보여주기
-     ========================================================= */
-  document.querySelectorAll('video').forEach(v => {
-    const source = v.querySelector('source');
-    if (!source) return;
-    const fallback = () => {
-      if (!v.isConnected) return;
-      const box = document.createElement('figure');
-      box.className = 'video-fallback';
-      const img = document.createElement('img');
-      img.src = v.getAttribute('poster');
-      img.alt = '하이라이트 영상의 한 장면';
-      const note = document.createElement('figcaption');
-      note.textContent = '영상 파일은 이 사이트에 포함되어 있지 않습니다.';
-      box.append(img, note);
-      v.replaceWith(box);
-    };
-    source.addEventListener('error', fallback);
-    // 파일이 없다고(404) 확인되면 바로 바꿈. 네트워크를 쓸 수 없는 경우는 그대로 둠
-    fetch(source.getAttribute('src'), { method: 'HEAD' })
-      .then(r => { if (r.status === 404) fallback(); })
-      .catch(() => {});
-  });
-
-  /* =========================================================
      7. 이메일 주소 복사 버튼
      ========================================================= */
   const copyBtn = document.getElementById('copyMail');
