@@ -17,8 +17,8 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // 액자 색을 차례로 돌려 씁니다: 검정 → 크림 → 흰색
-  const frameKinds = ['', 'cream', 'white'];
+  // 액자 색을 차례로 돌려 씁니다: 흰색 → 원목 → 검정
+  const frameKinds = ['', 'cream', 'dark'];
 
   // 역량: 카드 하나가 액자 하나
   document.getElementById('skillGrid').innerHTML = skills.map((s, i) =>
@@ -142,7 +142,15 @@
 
   works.forEach(w => {
     w.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') focusOn(w); });
-    w.addEventListener('pointerleave', () => focusOff(w));
+    w.addEventListener('pointerleave', () => { focusOff(w); w.style.removeProperty('--rx'); w.style.removeProperty('--ry'); });
+    // 마우스 위치에 따라 액자가 살짝 기울어짐 (최대 4도)
+    w.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reduce) return;
+      const r = w.querySelector('.frame').getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      w.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+      w.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+    });
     w.addEventListener('focus', () => focusOn(w));
     w.addEventListener('blur', () => focusOff(w));
     w.addEventListener('click', () => { lastWork = w; });

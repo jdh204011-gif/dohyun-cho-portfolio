@@ -81,8 +81,9 @@ html{background-color:#0a0a09;
     linear-gradient(180deg,#16140f 0%,#0d0c0b 30%,#0a0a09 60%,#0e0d0b 100%)}
 .vignette{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 .piece{position:relative;isolation:isolate}
-.work::before,.piece::before{content:"";position:absolute;left:-35%;right:-35%;top:-220px;height:calc(100% + 300px);z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 50% 50% at 50% 38%,rgba(255,228,182,.11),rgba(255,228,182,.03) 50%,transparent 72%)}
+/* 천장 스포트라이트가 벽에 만드는 타원형 빛 (가장자리는 부드럽게) */
+.work::before,.piece::before{content:"";position:absolute;left:-26%;right:-26%;top:-22%;bottom:-6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,236,206,.27),rgba(255,236,206,.19) 55%,rgba(255,236,206,.07) 82%,transparent 100%)}
 
 /* ---------- 버튼 ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:2px;font:500 15px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s}
@@ -127,7 +128,7 @@ html{background-color:#0a0a09;
 
 /* ---------- 2. PROJECTS : 갤러리 벽 ---------- */
 .projects{padding-top:8px}
-.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.5vw,40px);row-gap:clamp(56px,7vw,110px);padding-top:56px}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.5vw,40px);row-gap:clamp(56px,7vw,110px);padding-top:40px}
 .work{position:relative;display:block;align-self:start;text-decoration:none;color:inherit;will-change:transform}
 .w1{grid-column:1/8;grid-row:1}
 .w2{grid-column:9/12;grid-row:1;margin-top:120px}
@@ -135,17 +136,35 @@ html{background-color:#0a0a09;
 .w4{grid-column:6/12;grid-row:2;margin-top:140px}
 .w5{grid-column:5/8;grid-row:3}
 
-/* 액자 · 매트 · 걸이줄 (검정 / 크림 / 흰색 액자) */
-.frame{position:relative;padding:clamp(8px,1.1vw,16px);background:#1c1c1b;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.2),0 30px 40px -24px rgba(0,0,0,.5),0 6px 12px -4px rgba(0,0,0,.2);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.frame.cream{background:linear-gradient(135deg,#efe7d8,#d9cdb8 60%,#e6dcc9);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 30px 40px -24px rgba(0,0,0,.45),0 6px 12px -4px rgba(0,0,0,.18)}
-.frame.white{background:#fdfdfb;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 30px 40px -24px rgba(0,0,0,.42),0 6px 12px -4px rgba(0,0,0,.18)}
-.frame::before{content:"";position:absolute;left:30%;right:30%;bottom:100%;height:34px;
-  background:linear-gradient(to top right,transparent calc(50% - 1px),var(--wire) 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,
-             linear-gradient(to top left,transparent calc(50% - 1px),var(--wire) 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat}
-.frame::after{content:"";position:absolute;left:50%;bottom:calc(100% + 30px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#8f8a82;box-shadow:0 2px 3px rgba(0,0,0,.4)}
-.mat{background:#fbf9f4;padding:clamp(10px,7%,40px);box-shadow:inset 0 2px 6px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.05)}
-.mat img,.mat svg{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+/* =========================================================
+   액자 : 실제 전시장처럼 벽에 바로 걸린 얇은 나무 액자
+   - 위에서 비추는 조명 → 위쪽 테두리는 밝고, 아래쪽은 어둡고, 그림자는 아래로 떨어짐
+   - 기본 = 흰 액자, cream = 원목, dark = 검정 액자
+   - 매트(흰 여백) 안쪽은 비스듬히 잘린 단면, 그림 위에는 유리 반사광
+   ========================================================= */
+.frame{position:relative;padding:clamp(7px,.75vw,11px);background:linear-gradient(180deg,#fbfaf6,#ece8df);
+  box-shadow:
+    inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.12),inset 1px 0 0 rgba(255,255,255,.7),inset -1px 0 0 rgba(0,0,0,.08),
+    0 1px 0 rgba(0,0,0,.35),
+    0 3px 4px rgba(0,0,0,.35),
+    0 22px 26px -10px rgba(0,0,0,.6),
+    0 46px 60px -30px rgba(0,0,0,.55);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.frame.cream{background:repeating-linear-gradient(90deg,rgba(120,90,50,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#e9dcc4,#d2c0a0)}
+.frame.dark{background:linear-gradient(180deg,#2a2926,#141413)}
+.frame.dark{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.4),0 1px 0 rgba(0,0,0,.5),0 3px 4px rgba(0,0,0,.4),0 22px 26px -10px rgba(0,0,0,.65),0 46px 60px -30px rgba(0,0,0,.55)}
+.mat{position:relative;background:#fbfaf6;padding:clamp(10px,5%,30px);
+  box-shadow:inset 0 3px 6px -2px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.06)}
+/* 매트 안쪽 비스듬한 단면(베벨) */
+.mat>img,.mat>svg,.mat>.paper{position:relative;box-shadow:0 0 0 1px #fff,0 0 0 2px rgba(0,0,0,.1),-1px -1px 0 2px rgba(0,0,0,.05)}
+.mat img,.mat svg{display:block;width:100%;height:auto}
+/* 유리 반사광 */
+.mat::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%,transparent 70%,rgba(255,255,255,.05) 100%)}
+/* 마우스를 올리면 액자가 손 쪽으로 살짝 기울고 벽에서 떠오름 */
+.js .work.active .frame{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.035);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.12),0 2px 0 rgba(0,0,0,.3),0 10px 14px rgba(0,0,0,.35),0 40px 50px -14px rgba(0,0,0,.7),0 70px 90px -40px rgba(0,0,0,.6)}
+.cap{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 /* 작품 명판 : 미술관 벽에 붙은 작은 라벨 */
 .cap{margin:22px 0 0;display:inline-grid;gap:1px;width:fit-content;max-width:min(100%,300px);padding:12px 16px 13px;background:#f3efe7;color:#1a1918;line-height:1.4;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 0 rgba(0,0,0,.35),0 10px 20px -12px rgba(0,0,0,.7)}
@@ -217,7 +236,7 @@ body.locked{overflow:hidden}
 .about-body p{font-size:17px;color:var(--mute)}
 .about-body .label{font-size:14px}
 .about-body .btn{margin-top:12px}
-.resume{justify-self:center;width:min(100%,480px);padding-top:60px}
+.resume{justify-self:center;width:min(100%,480px);padding-top:24px}
 
 /* 액자 안 종이 (테마와 상관없이 늘 흰 종이에 검은 글씨) */
 .paper{background:#fff;color:#111;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
