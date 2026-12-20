@@ -329,7 +329,7 @@ body.locked{overflow:hidden}
 /* 한국어로 남긴 액자 설명 · 상세 화면은 한글 글꼴 우선 */
 [lang=ko]{font-family:"Zodiak Local","Zodiak","Pretendard",system-ui,sans-serif}
 /* 하이라이트 상세 화면의 영상 장면 사진 */
-.still{margin:0}.still img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.still figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
+.still{margin:0}.still img{display:block;width:100%;height:auto}.still figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
 
 /* =========================================================
    챕터(Chapter) 머리글
