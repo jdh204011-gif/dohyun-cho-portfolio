@@ -5,13 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DoHyun CHO Portfolio</title>
-<meta name="claude:search" content="전시회처럼 꾸민 영어 원페이지 스포츠 마케터 포트폴리오입니다. 처음 들어오면 전시장 문이 열리며 전시 제목이 나타나고, 작품·작가 소개·역량·경력이 Room I~IV 전시실로 나뉘어 이어집니다. 축구 하이라이트 영상, 릴스, 포스터, 블로그 작품이 액자로 걸려 있고 액자마다 미술관식 작품 명판이 붙어 있으며, 마우스를 올리면 주변이 어두워지며 설명이 나오고 누르면 상세 화면이 열립니다. 금빛 아가일 선 무늬가 있는 어두운 갤러리 벽 분위기입니다.">
-<script>
-/* 첫 방문(이 탭에서 처음)일 때만 전시장 문 열림 연출을 보여줍니다 */
-(function(){var d=document.documentElement,s=null;d.classList.add('js');
-try{s=sessionStorage.getItem('entered')}catch(e){}
-if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.test(location.hash))d.classList.add('intro');})();
-</script>
+<meta name="claude:search" content="전시회처럼 꾸민 영어 원페이지 스포츠 마케터 포트폴리오입니다. 첫 화면에 전시 제목과 이름이 걸려 있고, 작품·작가 소개·역량·경력이 Chapter I~IV로 나뉘어 이어집니다. 축구 하이라이트 영상, 릴스, 포스터, 블로그 작품이 액자로 걸려 있고 액자마다 미술관식 작품 명판이 붙어 있으며, 마우스를 올리면 주변이 어두워지며 설명이 나오고 누르면 상세 화면이 열립니다. 금빛 아가일 선 무늬가 있는 어두운 갤러리 벽 분위기입니다.">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,700,800&amp;display=swap">
@@ -19,21 +14,6 @@ if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- ============ 입장 연출 : 전시장 문이 열림 ============
-     전시 제목을 바꾸려면 아래 ent-title 과 첫 화면의 show-title 두 곳을 고치세요. -->
-<div class="entrance" id="entrance">
-  <div class="portal">
-    <div class="door left"><i class="handle"></i></div>
-    <div class="door right"><i class="handle"></i></div>
-  </div>
-  <div class="ent-sign">
-    <p>DoHyun CHO</p>
-    <p class="ent-title">Moments on the Pitch</p>
-    <p>A portfolio exhibition · 2026</p>
-  </div>
-  <button class="ent-skip" id="entSkip" type="button">Skip intro</button>
-</div>
 
 <!-- ============ 상단 내비게이션 : 전시실 안내 ============ -->
 <header class="nav" id="top">
@@ -78,7 +58,7 @@ if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.
 <section class="projects band" id="projects">
   <div class="wrap">
     <header class="room-head" data-reveal>
-      <p class="room-no">Room I</p>
+      <p class="room-no">Chapter I</p>
       <h2>Works</h2>
       <p class="room-text">Five works across video, short-form, design and writing. Hover over a frame to read about it, and click to step closer.</p>
     </header>
@@ -318,7 +298,7 @@ if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.
 <section class="about band" id="about">
   <div class="wrap">
     <header class="room-head" data-reveal>
-      <p class="room-no">Room II</p>
+      <p class="room-no">Chapter II</p>
       <h2>The Artist</h2>
       <p class="room-text">An introduction to DoHyun CHO, with the résumé behind the works.</p>
     </header>
@@ -357,7 +337,7 @@ if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.
 <section class="skills band" id="skills">
   <div class="wrap">
     <header class="room-head" data-reveal>
-      <p class="room-no">Room III</p>
+      <p class="room-no">Chapter III</p>
       <h2>Tools &amp; Craft</h2>
       <p class="room-text">The tools and skills behind the works, grouped by discipline.</p>
     </header>
@@ -370,7 +350,7 @@ if(s!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#work-/.
 <section class="experience band" id="experience">
   <div class="wrap">
     <header class="room-head" data-reveal>
-      <p class="room-no">Room IV</p>
+      <p class="room-no">Chapter IV</p>
       <h2>Archive</h2>
       <p class="room-text">The path so far, one year at a time.</p>
     </header>

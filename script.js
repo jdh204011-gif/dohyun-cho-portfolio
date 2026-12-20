@@ -1,29 +1,5 @@
 {
   /* =========================================================
-     0. 입장 연출 — 전시장 문이 열림
-        제목 표시(1.3초) → 문이 안쪽으로 열림(약 2초) → 빛이 걷히며 전시장 등장
-        'Skip intro' 를 누르면 바로 들어갑니다. 같은 탭에서는 한 번만 나옵니다.
-     ========================================================= */
-  const root = document.documentElement;
-  const entrance = document.getElementById('entrance');
-  const timers = [];
-  const enter = () => {
-    if (root.classList.contains('entered')) return;
-    timers.forEach(clearTimeout);
-    entrance.classList.add('open', 'gone');
-    root.classList.add('entered');
-    setTimeout(() => entrance.remove(), 1100);
-  };
-  if (root.classList.contains('intro')) {
-    try { sessionStorage.setItem('entered', '1'); } catch {}
-    timers.push(setTimeout(() => entrance.classList.add('open'), 1300));
-    timers.push(setTimeout(enter, 3300));
-    document.getElementById('entSkip').addEventListener('click', enter);
-  } else {
-    entrance.remove();
-  }
-
-  /* =========================================================
      1. 데이터 — 역량과 경력은 여기 배열만 고치면 화면이 바뀝니다
      ========================================================= */
   const skills = [

@@ -312,7 +312,7 @@ body.locked{overflow:hidden}
 .video-fallback{margin:0}.video-fallback img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.video-fallback figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
 
 /* =========================================================
-   전시실(Room) 입구 벽글씨
+   챕터(Chapter) 머리글
    ========================================================= */
 .room-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:14px 48px;padding-top:26px;border-top:1px solid var(--line);margin-bottom:clamp(24px,4vw,48px)}
 .room-no{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0;color:#d8ccb6;font-size:15px}
@@ -323,50 +323,3 @@ body.locked{overflow:hidden}
 .projects .room-head{margin-bottom:0}
 .projects .room-head h2{font-size:clamp(34px,4vw,52px)}
 @media (max-width:700px){.room-head{grid-template-columns:minmax(0,1fr)}.room-text{justify-self:start}}
-
-/* =========================================================
-   입장 연출 : 벽에 걸린 전시 제목 + 문틀 안의 양문
-   닫힌 문 → 문틈의 빛 → 문이 안쪽으로 열림 → 안으로 걸어 들어가듯 확대되며 사라짐
-   head 의 스크립트가 처음 방문일 때만 html 에 intro 를 붙입니다
-   ========================================================= */
-.entrance{display:none}
-.intro .entrance{display:block;position:fixed;inset:0;z-index:200;overflow:hidden;transition:opacity 1s ease .25s;
-  background:radial-gradient(ellipse 55% 40% at 50% 0,rgba(255,226,180,.13),transparent 70%),var(--argyle-lines) center top,linear-gradient(180deg,#1a1712,#0e0d0b 70%,#0a0908)}
-.intro:not(.entered){overflow:hidden}
-.intro:not(.entered) .hero-text>*,.intro:not(.entered) .hero-note{animation-play-state:paused}
-/* 바닥 */
-.entrance::before{content:"";position:absolute;left:0;right:0;bottom:0;height:8vh;background:linear-gradient(180deg,#15130f,#080706);box-shadow:0 -1px 0 rgba(216,204,182,.14)}
-/* 벽에 걸린 전시 제목 */
-.ent-sign{position:absolute;left:0;right:0;top:clamp(40px,8vh,96px);display:grid;justify-items:center;gap:8px;padding-inline:24px;text-align:center;color:#b9ad97;font-size:15px;
-  transition:opacity .6s ease,transform .6s ease;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.ent-sign p{margin:0}
-.ent-title{font-size:clamp(34px,5.2vw,68px);line-height:1.08;color:#f4ecdc}
-/* 문틀 · 문 뒤의 빛 */
-.portal{position:absolute;left:0;right:0;bottom:8vh;margin-inline:auto;width:min(64vw,620px);height:min(56vh,600px);perspective:1400px;transform-origin:50% 100%;
-  background:radial-gradient(ellipse 60% 75% at 50% 65%,#fff8ea,#ecdcb9 40%,#a58c5e 80%,#5a4a30);
-  box-shadow:0 0 0 14px #0c0b09,0 0 0 15px rgba(216,204,182,.32),0 0 0 22px #0c0b09,0 -10px 80px rgba(255,226,180,.08);
-  transition:transform 1.3s cubic-bezier(.5,0,.3,1)}
-.door{position:absolute;top:0;bottom:0;width:50%;
-  background:var(--argyle-lines) center top,linear-gradient(90deg,#15130f,#221e19 50%,#15130f);
-  box-shadow:inset 0 0 0 1px rgba(216,204,182,.16);
-  transition:transform 1.8s cubic-bezier(.55,.05,.25,1) .1s,filter 1.8s ease .1s}
-.door.left{left:0;transform-origin:left center}
-.door.right{right:0;transform-origin:right center}
-/* 문 안의 몰딩 두 칸 */
-.door::before,.door::after{content:"";position:absolute;left:14%;right:14%;border:1px solid rgba(216,204,182,.22);box-shadow:inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 6px rgba(216,204,182,.1)}
-.door::before{top:8%;height:38%}
-.door::after{bottom:8%;height:40%}
-/* 놋쇠 손잡이 */
-.handle{position:absolute;top:calc(52% - 44px);width:5px;height:88px;border-radius:3px;background:linear-gradient(90deg,#7d6638,#e2c88e 45%,#8a7140);box-shadow:0 4px 10px rgba(0,0,0,.6)}
-.left .handle{right:6%}.right .handle{left:6%}
-/* 문틈으로 새어 나오는 빛 */
-.portal::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff3d6;box-shadow:0 0 16px 3px rgba(255,232,186,.55),0 0 60px 14px rgba(255,220,160,.16);animation:gap 1.4s ease-in-out infinite alternate;transition:opacity .4s}
-@keyframes gap{from{opacity:.55}to{opacity:1}}
-.ent-skip{position:absolute;z-index:3;right:max(4vw,16px);bottom:max(3vh,16px);min-height:44px;padding:0 20px;font:15px var(--en);color:#e9dfcc;background:rgba(13,12,10,.6);border:1px solid rgba(233,223,204,.4);cursor:pointer;transition:background .2s,color .2s}
-.ent-skip:hover{background:#e9dfcc;color:#111}
-.entrance.open .portal::after{animation:none;opacity:0}
-.entrance.open .door.left{transform:rotateY(84deg);filter:brightness(.5)}
-.entrance.open .door.right{transform:rotateY(-84deg);filter:brightness(.5)}
-.entrance.gone{opacity:0;pointer-events:none}
-.entrance.gone .portal{transform:scale(1.9)}
-.entrance.gone .ent-sign{opacity:0;transform:translateY(-20px)}
