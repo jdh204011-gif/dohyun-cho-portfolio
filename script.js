@@ -3,10 +3,9 @@
      1. 데이터 — 역량과 경력은 여기 배열만 고치면 화면이 바뀝니다
      ========================================================= */
   const skills = [
-    { title: 'Video', items: ['Premiere Pro', 'After Effects', 'CapCut', 'Short-form editing'] },
+    { title: 'Video', items: ['Premiere Pro', 'After Effects', 'Photoshop'] },
     { title: 'AI', items: ['Claude', 'GPT', 'Midjourney', 'Gemini'] },
-    { title: 'Blog', items: ['Match analysis', 'Match reviews', 'Naver Blog', 'Image editing'] },
-    { title: 'Data', items: ['SQL', 'Data analysis (ADsP)', 'Applied statistics', 'AI sports data analysis'] }
+    { title: 'Data', items: ['SQL', 'Data analysis (ADsP)', 'AI sports data analysis'] }
   ];
 
   // Chapter IV 활동 (이력서의 대외활동 · 교육/연수)
