@@ -345,13 +345,20 @@ body.locked{overflow:hidden}
 @media (max-width:700px){.room-head{grid-template-columns:minmax(0,1fr)}.room-text{justify-self:start}}
 .tall .still img{aspect-ratio:auto}
 
-/* ---------- Chapter III 자격증 : 작은 증서 액자 ---------- */
-.cert-head{display:flex;align-items:center;gap:14px;margin:clamp(72px,9vw,120px) 0 0;color:#d8ccb6;font-size:15px}
-.cert-head::after{content:"";width:56px;height:1px;background:#d8ccb6;opacity:.6}
-.cert-wall{list-style:none;margin:0;padding:40px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:56px clamp(16px,2.4vw,32px);align-items:start}
-.paper.cert{aspect-ratio:4/3;display:grid;align-content:center;justify-items:center;gap:6px;padding:16px 12px;text-align:center}
-.cert b{font:400 clamp(17px,1.5vw,21px)/1.2 var(--head);color:#111}
-.cert small{font-size:13px;line-height:1.35;color:#6f6a62}
-.cert-wall .cap{max-width:100%}
-@media (max-width:900px){.cert-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.cert-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- Chapter III · IV : 한 줄씩 정리한 목록 ----------
+   왼쪽 = 분류나 기간 / 가운데 = 이름 / 오른쪽 = 기관이나 설명 */
+.list-head{display:flex;align-items:center;gap:14px;margin:clamp(40px,5vw,64px) 0 18px;color:#d8ccb6;font-size:15px}
+.list-head::after{content:"";width:56px;height:1px;background:#d8ccb6;opacity:.6}
+.list-head:first-of-type{margin-top:0}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(242,238,231,.2)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1.1fr) minmax(0,1fr);gap:6px 40px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(242,238,231,.12);text-align:left;transition:background .3s}
+.rows.rows-2 .row{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+.row:hover{background:linear-gradient(90deg,rgba(255,236,206,.05),transparent 70%)}
+.row .k{color:#d8ccb6;font-size:15px}
+.row .v{font-size:clamp(18px,1.7vw,22px);line-height:1.35;color:var(--ink)}
+.row .v small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.row .m{color:var(--mute);font-size:15px;line-height:1.6}
+.rows.rows-2 .row .v{font-size:clamp(17px,1.5vw,20px)}
+@media (max-width:700px){
+  .row,.rows.rows-2 .row{grid-template-columns:minmax(0,1fr);gap:4px}
+}

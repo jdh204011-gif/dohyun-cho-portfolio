@@ -29,41 +29,20 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // 액자 색을 차례로 돌려 씁니다: 흰색 → 원목 → 검정
-  const frameKinds = ['', 'cream', 'dark'];
+  // 역량 · 자격증 · 활동: 한 줄에 하나씩, 왼쪽 정렬 목록
+  const row = (i, cells) => `<li class="row" data-reveal data-delay="${(i * 0.06).toFixed(2)}">${cells}</li>`;
 
-  // 역량: 카드 하나가 액자 하나
   document.getElementById('skillGrid').innerHTML = skills.map((s, i) =>
-    `<div class="piece">
-      <div class="frame ${frameKinds[i % 3]}" data-reveal="frame" data-delay="${i * 0.12}">
-        <div class="mat"><div class="paper">
-          <h3>${esc(s.title)}</h3>
-          <ul>${s.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
-        </div></div>
-      </div>
-    </div>`
+    row(i, `<span class="k">${esc(s.title)}</span><span class="v">${s.items.map(esc).join(' · ')}</span>`)
   ).join('');
 
-  // 활동: 액자 안에는 기간, 액자 아래 명판에는 활동명 · 기관 · 내용
-  document.getElementById('timeline').innerHTML = activities.map((a, i) =>
-    `<li class="piece">
-      <div class="frame ${frameKinds[(i + 1) % 3]}" data-reveal="frame" data-delay="${(i % 3) * 0.15}">
-        <div class="mat"><div class="paper year"><time><small>${esc(a.months)}</small>${esc(a.year)}</time></div></div>
-      </div>
-      <p class="cap"><b>${esc(a.title)}</b><span class="by">${esc(a.org)}</span><span>${esc(a.desc)}</span></p>
-    </li>`
-  ).join('');
-
-  // 자격증: 작은 증서 액자
   document.getElementById('certList').innerHTML = certs.map((c, i) =>
-    `<li class="piece">
-      <div class="frame ${i % 2 ? 'cream' : ''}" data-reveal="frame" data-delay="${i * 0.1}">
-        <div class="mat"><div class="paper cert"><b>${esc(c.name)}</b><small>${esc(c.detail)}</small></div></div>
-      </div>
-      <p class="cap"><span class="by">${esc(c.org)}</span><span>${esc(c.date)}</span></p>
-    </li>`
+    row(i, `<span class="k">${esc(c.date)}</span><span class="v">${esc(c.name)}<small>${esc(c.detail)}</small></span><span class="m">${esc(c.org)}</span>`)
   ).join('');
 
+  document.getElementById('timeline').innerHTML = activities.map((a, i) =>
+    row(i, `<span class="k">${esc(a.months)} ${esc(a.year)}</span><span class="v">${esc(a.title)}<small>${esc(a.org)}</small></span><span class="m">${esc(a.desc)}</span>`)
+  ).join('');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* =========================================================

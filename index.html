@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DoHyun CHO Portfolio</title>
-<meta name="claude:search" content="전시회처럼 꾸민 영어 원페이지 스포츠 마케터 포트폴리오입니다. 첫 화면에 전시 제목과 이름이 걸려 있고, 작품·작가 소개·역량과 자격증·활동이 Chapter I~IV로 나뉘어 이어집니다. 축구 하이라이트 영상, 릴스, 포스터, 블로그 작품이 액자로 걸려 있고 액자마다 미술관식 작품 명판이 붙어 있으며, 마우스를 올리면 주변이 어두워지며 설명이 나오고 누르면 상세 화면이 열립니다. 금빛 아가일 선 무늬가 있는 어두운 갤러리 벽 분위기입니다.">
+<meta name="claude:search" content="전시회처럼 꾸민 영어 원페이지 스포츠 마케터 포트폴리오입니다. 첫 화면에 전시 제목과 이름이 걸려 있고, 작품·작가 소개·역량과 자격증·활동이 Chapter I~IV로 나뉘어 이어지며, 역량과 활동은 한 줄씩 정리된 목록입니다. 축구 하이라이트 영상, 릴스, 포스터, 블로그 작품이 액자로 걸려 있고 액자마다 미술관식 작품 명판이 붙어 있으며, 마우스를 올리면 주변이 어두워지며 설명이 나오고 누르면 상세 화면이 열립니다. 금빛 아가일 선 무늬가 있는 어두운 갤러리 벽 분위기입니다.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -303,7 +303,7 @@
   </div>
 </section>
 
-<!-- ============ 4. SKILLS : 액자로 건 역량 + 자격증 (script.js 의 skills · certs 목록으로 그려짐) ============ -->
+<!-- ============ 4. SKILLS : 역량 + 자격증 목록 (script.js 의 skills · certs 목록으로 그려짐) ============ -->
 <section class="skills band" id="skills">
   <div class="wrap">
     <header class="room-head" data-reveal>
@@ -311,14 +311,15 @@
       <h2>Tools &amp; Craft</h2>
       <p class="room-text">The tools and skills behind the works, grouped by discipline.</p>
     </header>
-    <div class="skill-wall" id="skillGrid"></div>
+    <p class="list-head" data-reveal>Skills</p>
+    <ul class="rows rows-2" id="skillGrid"></ul>
     <p class="note">Sample content. Replace with the tools you actually use.</p>
-    <p class="cert-head" data-reveal>Certifications</p>
-    <ul class="cert-wall" id="certList"></ul>
+    <p class="list-head" data-reveal>Certifications</p>
+    <ul class="rows" id="certList"></ul>
   </div>
 </section>
 
-<!-- ============ 5. ACTIVITIES : 액자로 건 활동 (script.js 의 activities 목록으로 그려짐) ============ -->
+<!-- ============ 5. ACTIVITIES : 활동 목록 (script.js 의 activities 목록으로 그려짐) ============ -->
 <section class="experience band" id="experience">
   <div class="wrap">
     <header class="room-head" data-reveal>
@@ -326,7 +327,7 @@
       <h2>Activities</h2>
       <p class="room-text">Crews, supporter teams and programs where the work took shape.</p>
     </header>
-    <ol class="exhibit" id="timeline"></ol>
+    <ol class="rows" id="timeline"></ol>
   </div>
 </section>
 
