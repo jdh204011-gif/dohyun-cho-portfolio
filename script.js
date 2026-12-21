@@ -10,37 +10,37 @@
 
   // Chapter IV 활동 (이력서의 대외활동 · 교육/연수)
   const activities = [
-    { months: 'Jan – Dec', year: '2026', title: 'SCOUT BOX Crew', org: 'Spoit Inc.', desc: 'Filmed youth football tournaments and produced highlight videos.' },
-    { months: 'Aug – Sep', year: '2026', title: 'Team Gukdaedeul Supporters', org: 'Gukdaedeul Inc.', desc: 'Planned and shot long- and short-form social media content.' },
-    { months: 'Oct – Nov', year: '2026', title: 'Sports Data Analysis Program', org: 'Korea Sports Promotion Foundation', desc: 'Sports data analysis with AI, and building and sharing analysis tools.' },
-    { months: 'January', year: '2026', title: 'AI Career Maker Camp', org: 'CreAItive Lab', desc: 'Generative AI for images, video and résumé building.' },
-    { months: 'June', year: '2025', title: 'Sports Agent Summer Academy', org: 'Korea Sports Agent Association', desc: 'Training on sports agency work and the sports industry.' }
+    { period: '2026.01 – 12', title: '스카웃박스 크루', org: '주식회사 스포잇', desc: '유소년 축구대회 촬영 및 하이라이트 영상 제작' },
+    { period: '2026.08 – 09', title: 'Team 국대들 서포터즈', org: '주식회사 국대들', desc: 'SNS 콘텐츠 롱폼·숏폼 기획 및 촬영' },
+    { period: '2026.10 – 11', title: '체육인재양성 스포츠 데이터분석 과정', org: '국민체육진흥공단', desc: 'AI를 활용한 스포츠 데이터 분석 및 분석 툴 배포 교육' },
+    { period: '2026.01', title: 'AI 커리어 메이커 캠프', org: '크리AI티브 랩', desc: '생성형 AI 활용 (이미지·영상 제작, 이력서 제작)' },
+    { period: '2025.06', title: '스포츠에이전트 Summer 아카데미', org: '한국스포츠에이전트협회', desc: '스포츠 에이전트와 스포츠 산업 교육' }
   ];
 
   // Chapter III 자격증 · 어학
   const certs = [
-    { name: 'SQLD', detail: 'SQL Developer', org: 'Korea Data Agency', date: 'Dec 2026' },
-    { name: 'ADsP', detail: 'Data Analytics Semi-Professional', org: 'Korea Data Agency', date: 'Jun 2026' },
-    { name: 'Computer Specialist', detail: 'Spreadsheet & Database, Level 2', org: 'Korea Chamber of Commerce and Industry', date: 'Aug 2026' },
-    { name: 'Sports Instructor', detail: 'Level 2', org: 'Ministry of Culture, Sports and Tourism', date: 'Dec 2022' },
-    { name: 'TOEIC Speaking', detail: 'IH · 150', org: 'English speaking test', date: 'Mar 2026' }
+    { name: 'SQLD', detail: 'SQL 개발자', org: '한국데이터산업진흥원', date: '2026.12' },
+    { name: 'ADsP', detail: '데이터분석 준전문가', org: '한국데이터산업진흥원', date: '2026.06' },
+    { name: '컴퓨터활용능력 2급', detail: '', org: '대한상공회의소', date: '2026.08' },
+    { name: '생활체육지도자 2급', detail: '', org: '문화체육관광부', date: '2022.12' },
+    { name: 'TOEIC Speaking', detail: 'IH (150)', org: '어학', date: '2026.03' }
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // 역량 · 자격증 · 활동: 한 줄에 하나씩, 왼쪽 정렬 목록
-  const row = (i, cells) => `<li class="row" data-reveal data-delay="${(i * 0.06).toFixed(2)}">${cells}</li>`;
+  const row = (i, cells, ko) => `<li class="row"${ko ? ' lang="ko"' : ''} data-reveal data-delay="${(i * 0.06).toFixed(2)}">${cells}</li>`;
 
   document.getElementById('skillGrid').innerHTML = skills.map((s, i) =>
     row(i, `<span class="k">${esc(s.title)}</span><span class="v">${s.items.map(esc).join(' · ')}</span>`)
   ).join('');
 
   document.getElementById('certList').innerHTML = certs.map((c, i) =>
-    row(i, `<span class="k">${esc(c.date)}</span><span class="v">${esc(c.name)}<small>${esc(c.detail)}</small></span><span class="m">${esc(c.org)}</span>`)
+    row(i, `<span class="k">${esc(c.date)}</span><span class="v">${esc(c.name)}${c.detail ? `<small>${esc(c.detail)}</small>` : ''}</span><span class="m">${esc(c.org)}</span>`, true)
   ).join('');
 
   document.getElementById('timeline').innerHTML = activities.map((a, i) =>
-    row(i, `<span class="k">${esc(a.months)} ${esc(a.year)}</span><span class="v">${esc(a.title)}<small>${esc(a.org)}</small></span><span class="m">${esc(a.desc)}</span>`)
+    row(i, `<span class="k">${esc(a.period)}</span><span class="v">${esc(a.title)}<small>${esc(a.org)}</small></span><span class="m">${esc(a.desc)}</span>`, true)
   ).join('');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
