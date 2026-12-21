@@ -32,6 +32,12 @@ h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.01em
 h2{font-size:clamp(30px,4.2vw,46px)}
 h3{font-size:clamp(20px,2.2vw,26px)}
 p{margin:0 0 1em}
+/* 줄바꿈: 제목·짧은 문단은 줄 길이를 고르게, 긴 문단은 마지막 줄에 한 단어만 남지 않게 */
+h1,h2,h3,.cap,.contact .lead{text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
+.nw{white-space:nowrap}
+/* br.d = 넓은 화면에서만 의미 단위로 줄을 나눔. 좁은 화면에서는 자연스럽게 흐르게 */
+@media (max-width:700px){br.d{display:none}}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 
 .band{padding-block:clamp(72px,10vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
